@@ -179,9 +179,6 @@
       "ui.notificationsAria": "Notifications"
     },
     es: {
-      "meta.title": "gatobolso — Apps Android de código abierto",
-      "meta.description":
-        "Herramientas Android libres y self-hosted de gatobolso, incluyendo CronicleDroid e IncusDroid en Jetpack Compose.",
       "nav.skip": "Saltar al contenido principal",
       "nav.brandAria": "Inicio de gatobolso",
       "nav.primaryAria": "Principal",
