@@ -1,11 +1,148 @@
 <!DOCTYPE html>
-<html lang="es">
-<head><meta charset="utf-8"><title>fCRM Respaldos</title></head>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>gatobolso — Open-Source Android Apps</title>
+  <meta name="description" content="Open-source Android and self-hosted tools by gatobolso. Featuring CronicleDroid, a native Jetpack Compose client for Cronicle & Cronicle-Edge." />
+  <meta name="theme-color" content="#111418" />
+  <link rel="icon" type="image/png" href="assets/cronicledroid/icon.png" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
 <body>
-<h1>fCRM Respaldos</h1>
-<p>Herramienta interna de [TU EMPRESA] que guarda copias de seguridad de su CRM en su propia cuenta de Google Drive.</p>
-<h2>Política de privacidad</h2>
-<p>fCRM Respaldos solo accede a los ficheros que crea ella misma en Google Drive (permiso drive.file) para guardar y recuperar las copias de seguridad de [TU EMPRESA]. No lee otros ficheros de la cuenta, no comparte datos con terceros y no los usa para ningún otro fin.</p>
-<p>Contacto: [TU CORREO]</p>
+  <header class="site-header">
+    <div class="container header-inner">
+      <a href="#top" class="brand" aria-label="gatobolso home">
+        <img src="assets/cronicledroid/icon.png" alt="gatobolso logo" class="brand-logo" width="32" height="32" />
+        <span class="brand-name">gatobolso<span class="brand-tld">.github.io</span></span>
+      </a>
+
+      <nav class="header-nav" aria-label="Primary">
+        <a href="#featured" data-i18n="nav.featured">Featured</a>
+        <a href="#apps" data-i18n="nav.apps">Apps</a>
+        <a href="#philosophy" data-i18n="nav.privacy">Privacy</a>
+        <a href="https://github.com/gatobolso" target="_blank" rel="noopener noreferrer" class="nav-external">GitHub ↗</a>
+      </nav>
+
+      <div class="header-controls">
+        <button id="lang-toggle" class="icon-btn" type="button" aria-label="Toggle language" title="ES / EN">
+          <span id="lang-label">ES</span>
+        </button>
+        <button id="theme-toggle" class="icon-btn" type="button" aria-label="Toggle theme" title="Light / Dark">
+          <span id="theme-icon" aria-hidden="true">☀️</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main id="top">
+    <!-- Hero -->
+    <section class="hero">
+      <div class="container hero-inner">
+        <div class="hero-pill">
+          <span class="dot"></span>
+          <span data-i18n="hero.badge">FOSS Android &amp; Self-Hosted Tools</span>
+        </div>
+        <h1 data-i18n="hero.title">Clean, open-source Android apps without bloat.</h1>
+        <p class="hero-subtitle" data-i18n="hero.subtitle">
+          Native Jetpack Compose utilities built for self-hosters and privacy-conscious users. No ads, no trackers, no proprietary services.
+        </p>
+        <div class="hero-actions">
+          <a href="#featured" class="btn btn-primary" data-i18n="hero.ctaPrimary">Explore CronicleDroid</a>
+          <a href="#apps" class="btn btn-secondary" data-i18n="hero.ctaSecondary">View All Apps</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- Featured App Showcase -->
+    <section id="featured" class="section">
+      <div class="container">
+        <div class="section-heading">
+          <span class="eyebrow" data-i18n="featured.eyebrow">Featured Release</span>
+          <h2 data-i18n="featured.heading">Latest App</h2>
+        </div>
+
+        <article id="featured-card" class="featured-card"></article>
+      </div>
+    </section>
+
+    <!-- Apps Catalog (Extensible for future apps) -->
+    <section id="apps" class="section section-alt">
+      <div class="container">
+        <div class="section-heading section-heading-row">
+          <div>
+            <span class="eyebrow" data-i18n="catalog.eyebrow">Catalog</span>
+            <h2 data-i18n="catalog.heading">Applications</h2>
+          </div>
+          <div id="catalog-filters" class="filter-pills" role="tablist" aria-label="Filter apps"></div>
+        </div>
+
+        <div id="apps-grid" class="apps-grid"></div>
+      </div>
+    </section>
+
+    <!-- Principles / Privacy / Distribution -->
+    <section id="philosophy" class="section">
+      <div class="container">
+        <div class="section-heading">
+          <span class="eyebrow" data-i18n="principles.eyebrow">Standards</span>
+          <h2 data-i18n="principles.heading">Built with respect for your device</h2>
+        </div>
+
+        <div class="principles-grid">
+          <div class="principle-card">
+            <div class="principle-icon" aria-hidden="true">🔓</div>
+            <h3 data-i18n="principles.fossTitle">100% Open Source</h3>
+            <p data-i18n="principles.fossBody">Published under permissive open-source licenses with reproducible builds ready for F-Droid and direct verification.</p>
+          </div>
+          <div class="principle-card">
+            <div class="principle-icon" aria-hidden="true">🛡️</div>
+            <h3 data-i18n="principles.privacyTitle">Zero Telemetry</h3>
+            <p data-i18n="principles.privacyBody">No analytics SDKs, no crash trackers, no ads, and no Play Services dependencies. Traffic only goes to your servers.</p>
+          </div>
+          <div class="principle-card">
+            <div class="principle-icon" aria-hidden="true">⚡</div>
+            <h3 data-i18n="principles.nativeTitle">Modern Native Android</h3>
+            <p data-i18n="principles.nativeBody">Written in Kotlin with Jetpack Compose, Material 3, dynamic theming, and lightweight resource usage.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <div>
+        <strong>gatobolso</strong> · <span data-i18n="footer.tagline">Open-source Android software</span>
+      </div>
+      <div class="footer-links">
+        <a href="https://github.com/gatobolso" target="_blank" rel="noopener noreferrer">GitHub</a>
+        <a href="https://github.com/gatobolso/CronicleDroid/releases" target="_blank" rel="noopener noreferrer" data-i18n="footer.releases">Releases</a>
+        <a href="https://github.com/gatobolso/CronicleDroid/blob/master/LICENSE" target="_blank" rel="noopener noreferrer">MIT License</a>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Lightbox Modal for Screenshots -->
+  <div id="lightbox" class="modal" hidden aria-modal="true" role="dialog" aria-label="Screenshot preview">
+    <button id="lightbox-close" class="modal-close" type="button" aria-label="Close">✕</button>
+    <div class="lightbox-body">
+      <img id="lightbox-img" src="" alt="" />
+      <p id="lightbox-caption" class="lightbox-caption"></p>
+    </div>
+  </div>
+
+  <!-- App Details Modal -->
+  <div id="app-modal" class="modal" hidden aria-modal="true" role="dialog" aria-labelledby="app-modal-title">
+    <div class="modal-dialog">
+      <button id="app-modal-close" class="modal-close" type="button" aria-label="Close">✕</button>
+      <div id="app-modal-content"></div>
+    </div>
+  </div>
+
+  <!-- Toast notification -->
+  <div id="toast" class="toast" hidden role="status" aria-live="polite"></div>
+
+  <script src="apps.js"></script>
 </body>
 </html>
