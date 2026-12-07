@@ -71,11 +71,57 @@
           }
         }
       ]
+    },
+    {
+      id: "incusdroid",
+      featured: false,
+      name: "IncusDroid",
+      packageId: "com.gatobolso.incus_admin",
+      category: "android",
+      version: "v1.0",
+      minAndroid: "Android 7.0+ (API 24)",
+      license: null,
+      icon: "assets/incusdroid/icon.svg",
+      repoUrl: "https://github.com/gatobolso/IncusDroid",
+      releasesUrl: null,
+      issuesUrl: "https://github.com/gatobolso/IncusDroid/issues",
+      tagline: {
+        en: "Native Jetpack Compose & Material 3 Android client to administer Incus servers and clusters with mTLS and TOFU.",
+        es: "Cliente Android nativo en Jetpack Compose y Material 3 para administrar servidores y clústeres Incus con autenticación mTLS y pinning TOFU."
+      },
+      summary: {
+        en: "Manage Incus VMs and containers, inspect OpenMetrics stats, snapshots, and logs, and open interactive xterm.js or SPICE VGA consoles.",
+        es: "Gestiona VMs y contenedores Incus, consulta métricas OpenMetrics, snapshots y logs, y accede a consolas interactivas xterm.js o SPICE VGA."
+      },
+      features: {
+        en: [
+          "mTLS client certificate management (Trust Token or manual import) and SHA-256 TOFU server pinning",
+          "Multi-server profiles, project switcher, VM/container filters, and power lifecycle actions",
+          "Real-time WebSocket activity stream (/1.0/events) and OpenMetrics RAM/disk usage (/1.0/metrics)",
+          "Instance details with stateful snapshots, configuration/devices browser, and log viewer",
+          "Integrated interactive Shell (xterm.js), text console, and graphical SPICE VGA console"
+        ],
+        es: [
+          "Gestión de certificados cliente mTLS (Trust Token o importación manual) y pinning TOFU SHA-256",
+          "Perfiles multi-servidor, selector de proyectos, filtros de VMs/contenedores y control de energía",
+          "Actividad en tiempo real por WebSocket (/1.0/events) y métricas OpenMetrics de RAM y disco",
+          "Detalle de instancia con snapshots (stateful), configuración/dispositivos y visor de logs",
+          "Consola Shell interactiva (xterm.js), consola de texto y consola gráfica VGA (SPICE) integradas"
+        ]
+      },
+      requirements: {
+        en: "Self-hosted Incus server or cluster accessible over HTTPS with an mTLS client certificate or Trust Token.",
+        es: "Servidor o clúster Incus propio accesible por HTTPS con certificado cliente mTLS o Trust Token."
+      },
+      screenshots: []
     }
   ];
 
   const I18N = {
     en: {
+      "meta.title": "gatobolso — Open-Source Android Apps",
+      "meta.description":
+        "Open-source Android and self-hosted tools by gatobolso, including CronicleDroid and IncusDroid built with Jetpack Compose.",
       "nav.skip": "Skip to main content",
       "nav.brandAria": "gatobolso home",
       "nav.primaryAria": "Primary",
@@ -83,6 +129,7 @@
       "nav.apps": "Apps",
       "nav.privacy": "Privacy",
       "nav.langAria": "Switch language to Spanish",
+      "nav.langTitle": "Switch to Spanish",
       "nav.themeAriaLight": "Switch to light theme",
       "nav.themeAriaDark": "Switch to dark theme",
       "hero.badge": "FOSS Android & Self-Hosted Tools",
@@ -115,6 +162,7 @@
       "ui.downloadApk": "Download APK",
       "ui.sourceCode": "Source Code",
       "ui.copyObtainium": "Obtainium URL",
+      "ui.copiedShort": "URL copied!",
       "ui.details": "Details",
       "ui.requirements": "Requirements:",
       "ui.screenshotsHint": "Click any screenshot to enlarge",
@@ -125,9 +173,15 @@
       "ui.packageLabel": "Package",
       "ui.licenseLabel": "License",
       "ui.close": "Close",
-      "ui.lightboxAria": "Screenshot preview"
+      "ui.lightboxAria": "Screenshot preview",
+      "ui.prevShot": "Previous screenshot",
+      "ui.nextShot": "Next screenshot",
+      "ui.notificationsAria": "Notifications"
     },
     es: {
+      "meta.title": "gatobolso — Apps Android de código abierto",
+      "meta.description":
+        "Herramientas Android libres y self-hosted de gatobolso, incluyendo CronicleDroid e IncusDroid en Jetpack Compose.",
       "nav.skip": "Saltar al contenido principal",
       "nav.brandAria": "Inicio de gatobolso",
       "nav.primaryAria": "Principal",
@@ -135,6 +189,7 @@
       "nav.apps": "Aplicaciones",
       "nav.privacy": "Privacidad",
       "nav.langAria": "Cambiar idioma a inglés",
+      "nav.langTitle": "Cambiar a inglés",
       "nav.themeAriaLight": "Cambiar a tema claro",
       "nav.themeAriaDark": "Cambiar a tema oscuro",
       "hero.badge": "Herramientas Android FOSS y Self-Hosted",
@@ -167,6 +222,7 @@
       "ui.downloadApk": "Descargar APK",
       "ui.sourceCode": "Código fuente",
       "ui.copyObtainium": "URL Obtainium",
+      "ui.copiedShort": "¡URL copiada!",
       "ui.details": "Detalles",
       "ui.requirements": "Requisitos:",
       "ui.screenshotsHint": "Pulsa cualquier captura para ampliarla",
@@ -177,7 +233,10 @@
       "ui.packageLabel": "Paquete",
       "ui.licenseLabel": "Licencia",
       "ui.close": "Cerrar",
-      "ui.lightboxAria": "Vista previa de captura"
+      "ui.lightboxAria": "Vista previa de captura",
+      "ui.prevShot": "Captura anterior",
+      "ui.nextShot": "Siguiente captura",
+      "ui.notificationsAria": "Notificaciones"
     }
   };
 
@@ -219,6 +278,7 @@
   let currentLang = getStored("gb_lang") || (navigator.language && navigator.language.toLowerCase().startsWith("es") ? "es" : "en");
   if (currentLang !== "en" && currentLang !== "es") currentLang = "en";
   let currentFilter = "all";
+  let lightboxState = { appId: null, index: 0 };
 
   function t(key) {
     return (I18N[currentLang] && I18N[currentLang][key]) || I18N.en[key] || key;
@@ -245,12 +305,18 @@
 
     const themeBtn = document.getElementById("theme-toggle");
     if (themeBtn) {
-      themeBtn.setAttribute("aria-label", t(rendered === "dark" ? "nav.themeAriaLight" : "nav.themeAriaDark"));
+      const label = t(rendered === "dark" ? "nav.themeAriaLight" : "nav.themeAriaDark");
+      themeBtn.setAttribute("aria-label", label);
+      themeBtn.setAttribute("title", label);
     }
   }
 
   function applyStaticI18n() {
     document.documentElement.lang = currentLang;
+    document.title = t("meta.title");
+
+    const metaDesc = document.querySelector('meta[name="description"]');
+    if (metaDesc) metaDesc.setAttribute("content", t("meta.description"));
 
     document.querySelectorAll("[data-i18n]").forEach((el) => {
       const key = el.getAttribute("data-i18n");
@@ -266,27 +332,94 @@
     if (langLabel) langLabel.textContent = currentLang === "en" ? "ES" : "EN";
 
     const langBtn = document.getElementById("lang-toggle");
-    if (langBtn) langBtn.setAttribute("aria-label", t("nav.langAria"));
+    if (langBtn) {
+      langBtn.setAttribute("aria-label", t("nav.langAria"));
+      langBtn.setAttribute("title", t("nav.langTitle"));
+    }
 
     applyThemeState();
   }
 
-  function showToast(message) {
-    const toast = document.getElementById("toast");
-    if (!toast) return;
-    toast.textContent = message;
-    toast.hidden = false;
-    clearTimeout(showToast._timer);
-    showToast._timer = setTimeout(() => {
-      toast.hidden = true;
-    }, 2600);
+  const supportsPopoverSelector =
+    typeof CSS !== "undefined" &&
+    typeof CSS.supports === "function" &&
+    CSS.supports("selector(:popover-open)");
+
+  function isPopoverOpen(el) {
+    if (!supportsPopoverSelector) return false;
+    try {
+      return el.matches(":popover-open");
+    } catch (e) {
+      return false;
+    }
   }
 
-  function copyObtainiumUrl(url) {
+  function hideToast() {
+    const toast = document.getElementById("toast");
+    if (!toast) return;
+    clearTimeout(showToast._timer);
+    if ("hidePopover" in toast && isPopoverOpen(toast)) {
+      try {
+        toast.hidePopover();
+      } catch (e) {}
+    }
+    toast.classList.remove("is-open");
+    toast.hidden = true;
+  }
+
+  function scheduleToastDismiss() {
+    clearTimeout(showToast._timer);
+    showToast._timer = setTimeout(() => {
+      const toast = document.getElementById("toast");
+      if (toast && toast.contains(document.activeElement)) {
+        scheduleToastDismiss();
+        return;
+      }
+      hideToast();
+    }, 3000);
+  }
+
+  function showToast(message) {
+    const toast = document.getElementById("toast");
+    const toastText = document.getElementById("toast-text");
+    if (!toast || !toastText) return;
+    toastText.textContent = message;
+    toast.hidden = false;
+    if ("showPopover" in toast) {
+      try {
+        if (!isPopoverOpen(toast)) toast.showPopover();
+      } catch (e) {
+        toast.classList.add("is-open");
+      }
+    } else {
+      toast.classList.add("is-open");
+    }
+    scheduleToastDismiss();
+  }
+
+  function flashButtonCopied(button) {
+    if (!button) return;
+    clearTimeout(button._copyTimer);
+    button.textContent = `✓ ${t("ui.copiedShort")}`;
+    button.classList.add("btn-copied");
+    button._copyTimer = setTimeout(() => {
+      button.textContent = t("ui.copyObtainium");
+      button.classList.remove("btn-copied");
+    }, 2200);
+  }
+
+  function copyObtainiumUrl(url, triggerBtn) {
+    const onSuccess = () => {
+      flashButtonCopied(triggerBtn);
+      if (!triggerBtn || !triggerBtn.closest("dialog[open]")) {
+        showToast(t("ui.copiedObtainium"));
+      }
+    };
+
     if (navigator.clipboard && navigator.clipboard.writeText) {
       navigator.clipboard
         .writeText(url)
-        .then(() => showToast(t("ui.copiedObtainium")))
+        .then(onSuccess)
         .catch(() => window.prompt("Obtainium URL:", url));
     } else {
       window.prompt("Obtainium URL:", url);
@@ -306,9 +439,13 @@
     const headingTag = options.headingTag || "h3";
     const headingIdAttr = options.headingId ? ` id="${escapeHtml(options.headingId)}"` : "";
     const iconSize = options.iconSize || 72;
-    const licenseBadge = options.showLicenseLabel
-      ? `${escapeHtml(t("ui.licenseLabel"))}: ${escapeHtml(app.license)}`
-      : escapeHtml(app.license);
+    const licenseBadgeHtml = app.license
+      ? `<span class="badge badge-green">${
+          options.showLicenseLabel
+            ? `${escapeHtml(t("ui.licenseLabel"))}: ${escapeHtml(app.license)}`
+            : escapeHtml(app.license)
+        }</span>`
+      : "";
 
     const featuresHtml = app.features[currentLang]
       .map((item) => `<li><span class="feature-check" aria-hidden="true">✓</span><span>${escapeHtml(item)}</span></li>`)
@@ -325,7 +462,7 @@
           <${headingTag}${headingIdAttr}>${escapeHtml(app.name)}</${headingTag}>
           <div class="app-meta">
             <span class="badge badge-blue">${escapeHtml(app.version)}</span>
-            <span class="badge badge-green">${licenseBadge}</span>
+            ${licenseBadgeHtml}
             <span class="badge">${escapeHtml(app.minAndroid)}</span>
           </div>
         </div>
@@ -341,11 +478,19 @@
   }
 
   function renderActions(app) {
+    const downloadBtn = app.releasesUrl
+      ? `<a class="btn btn-primary" href="${escapeHtml(app.releasesUrl)}" target="_blank" rel="noopener noreferrer">${escapeHtml(t("ui.downloadApk"))} ↗</a>`
+      : "";
+    const sourceBtnClass = app.releasesUrl ? "btn btn-secondary" : "btn btn-primary";
+    const obtainiumBtn = app.releasesUrl
+      ? `<button class="btn btn-secondary" type="button" data-obtainium="${escapeHtml(app.repoUrl)}">${escapeHtml(t("ui.copyObtainium"))}</button>`
+      : "";
+
     return `
       <div class="featured-actions">
-        <a class="btn btn-primary" href="${escapeHtml(app.releasesUrl)}" target="_blank" rel="noopener noreferrer">${escapeHtml(t("ui.downloadApk"))} ↗</a>
-        <a class="btn btn-secondary" href="${escapeHtml(app.repoUrl)}" target="_blank" rel="noopener noreferrer">${escapeHtml(t("ui.sourceCode"))}</a>
-        <button class="btn btn-secondary" type="button" data-obtainium="${escapeHtml(app.repoUrl)}">${escapeHtml(t("ui.copyObtainium"))}</button>
+        ${downloadBtn}
+        <a class="${sourceBtnClass}" href="${escapeHtml(app.repoUrl)}" target="_blank" rel="noopener noreferrer">${escapeHtml(t("ui.sourceCode"))}</a>
+        ${obtainiumBtn}
       </div>
     `;
   }
@@ -364,7 +509,11 @@
     const app = APPS.find((a) => a.featured) || APPS[0];
     if (!app) return;
 
-    const shotsHtml = app.screenshots
+    const shots = Array.isArray(app.screenshots) ? app.screenshots : [];
+    const hasShots = shots.length > 0;
+    container.classList.toggle("featured-card-single", !hasShots);
+
+    const shotsHtml = shots
       .map(
         (shot, idx) => `
         <button class="screenshot-thumb" type="button" data-shot-app="${escapeHtml(app.id)}" data-shot-index="${idx}" aria-label="${escapeHtml(shot.caption[currentLang])}">
@@ -373,6 +522,14 @@
         </button>`
       )
       .join("");
+
+    const shotsPanelHtml = hasShots
+      ? `
+      <div class="screenshots-panel">
+        <div class="screenshots-grid">${shotsHtml}</div>
+        <p class="screenshots-hint">${escapeHtml(t("ui.screenshotsHint"))}</p>
+      </div>`
+      : "";
 
     container.innerHTML = `
       <div>
@@ -384,11 +541,7 @@
           actionsBeforeRequirements: true
         })}
       </div>
-
-      <div class="screenshots-panel">
-        <div class="screenshots-grid">${shotsHtml}</div>
-        <p class="screenshots-hint">${escapeHtml(t("ui.screenshotsHint"))}</p>
-      </div>
+      ${shotsPanelHtml}
     `;
   }
 
@@ -414,8 +567,16 @@
     const list = APPS.filter((a) => currentFilter === "all" || a.category === currentFilter);
 
     const cardsHtml = list
-      .map(
-        (app) => `
+      .map((app) => {
+        const licenseTag = app.license
+          ? `<span class="badge badge-green">${escapeHtml(app.license)}</span>`
+          : "";
+        const downloadBtn = app.releasesUrl
+          ? `<a class="btn btn-primary btn-sm" href="${escapeHtml(app.releasesUrl)}" target="_blank" rel="noopener noreferrer">${escapeHtml(t("ui.downloadApk"))}</a>`
+          : "";
+        const sourceBtnClass = app.releasesUrl ? "btn btn-secondary btn-sm" : "btn btn-primary btn-sm";
+
+        return `
       <article class="app-card">
         <div class="app-card-top">
           <img src="${escapeHtml(app.icon)}" alt="${escapeHtml(app.name)}" class="app-icon-md" width="54" height="54" />
@@ -423,18 +584,18 @@
             <h3>${escapeHtml(app.name)}</h3>
             <div class="app-card-tags">
               <span class="badge badge-blue">${escapeHtml(app.version)}</span>
-              <span class="badge badge-green">${escapeHtml(app.license)}</span>
+              ${licenseTag}
             </div>
           </div>
         </div>
         <p>${escapeHtml(app.summary[currentLang])}</p>
         <div class="app-card-actions">
-          <a class="btn btn-primary btn-sm" href="${escapeHtml(app.releasesUrl)}" target="_blank" rel="noopener noreferrer">${escapeHtml(t("ui.downloadApk"))}</a>
-          <a class="btn btn-secondary btn-sm" href="${escapeHtml(app.repoUrl)}" target="_blank" rel="noopener noreferrer">${escapeHtml(t("ui.sourceCode"))}</a>
+          ${downloadBtn}
+          <a class="${sourceBtnClass}" href="${escapeHtml(app.repoUrl)}" target="_blank" rel="noopener noreferrer">${escapeHtml(t("ui.sourceCode"))}</a>
           <button class="btn btn-secondary btn-sm" type="button" data-open-app="${escapeHtml(app.id)}">${escapeHtml(t("ui.details"))}</button>
         </div>
-      </article>`
-      )
+      </article>`;
+      })
       .join("");
 
     const placeholderHtml = `
@@ -455,17 +616,43 @@
     grid.innerHTML = cardsHtml + placeholderHtml;
   }
 
-  function openLightbox(appId, shotIndex) {
-    const app = APPS.find((a) => a.id === appId);
-    const shot = app && app.screenshots && app.screenshots[shotIndex];
-    if (!shot) return;
-    const dialog = document.getElementById("lightbox");
+  function updateLightboxView() {
+    const app = APPS.find((a) => a.id === lightboxState.appId);
+    const shots = app && app.screenshots;
+    if (!shots || !shots.length) return false;
+
+    const total = shots.length;
+    const idx = ((lightboxState.index % total) + total) % total;
+    lightboxState.index = idx;
+
+    const shot = shots[idx];
     const img = document.getElementById("lightbox-img");
     const cap = document.getElementById("lightbox-caption");
+    const counter = document.getElementById("lightbox-counter");
+    const prevBtn = document.getElementById("lightbox-prev");
+    const nextBtn = document.getElementById("lightbox-next");
+
     img.src = shot.src;
     img.alt = shot.caption[currentLang];
     cap.textContent = shot.caption[currentLang];
+    if (counter) counter.textContent = `${idx + 1} / ${total}`;
+    if (prevBtn) prevBtn.hidden = total < 2;
+    if (nextBtn) nextBtn.hidden = total < 2;
+    return true;
+  }
+
+  function openLightbox(appId, shotIndex) {
+    lightboxState = { appId, index: shotIndex };
+    if (!updateLightboxView()) return;
+    const dialog = document.getElementById("lightbox");
     if (!dialog.open) dialog.showModal();
+  }
+
+  function stepLightbox(delta) {
+    const dialog = document.getElementById("lightbox");
+    if (!dialog || !dialog.open) return;
+    lightboxState.index += delta;
+    updateLightboxView();
   }
 
   function openAppModal(appId) {
@@ -530,7 +717,7 @@
 
     const obtBtn = e.target.closest("[data-obtainium]");
     if (obtBtn) {
-      copyObtainiumUrl(obtBtn.getAttribute("data-obtainium"));
+      copyObtainiumUrl(obtBtn.getAttribute("data-obtainium"), obtBtn);
       return;
     }
 
@@ -542,12 +729,48 @@
       return;
     }
 
+    if (e.target.closest("#lightbox-prev")) {
+      stepLightbox(-1);
+      return;
+    }
+
+    if (e.target.closest("#lightbox-next")) {
+      stepLightbox(1);
+      return;
+    }
+
+    if (e.target.closest("#toast-close")) {
+      hideToast();
+      return;
+    }
+
     const closeBtn = e.target.closest(".modal-close");
     if (closeBtn) {
       const dialog = closeBtn.closest("dialog");
       if (dialog && dialog.open) dialog.close();
     }
   });
+
+  document.addEventListener("keydown", (e) => {
+    const lightbox = document.getElementById("lightbox");
+    if (!lightbox || !lightbox.open) return;
+    if (e.key === "ArrowLeft") {
+      e.preventDefault();
+      stepLightbox(-1);
+    } else if (e.key === "ArrowRight") {
+      e.preventDefault();
+      stepLightbox(1);
+    }
+  });
+
+  const toastEl = document.getElementById("toast");
+  if (toastEl) {
+    toastEl.addEventListener("focusout", () => {
+      if (isPopoverOpen(toastEl) || toastEl.classList.contains("is-open")) {
+        scheduleToastDismiss();
+      }
+    });
+  }
 
   document.getElementById("lang-toggle").addEventListener("click", () => {
     currentLang = currentLang === "en" ? "es" : "en";

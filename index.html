@@ -4,12 +4,30 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>gatobolso — Open-Source Android Apps</title>
-  <meta name="description" content="Open-source Android and self-hosted tools by gatobolso. Featuring CronicleDroid, a native Jetpack Compose client for Cronicle & Cronicle-Edge." />
+  <meta name="description" content="Open-source Android and self-hosted tools by gatobolso, including CronicleDroid and IncusDroid built with Jetpack Compose." />
+  <link rel="canonical" href="https://gatobolso.github.io/" />
+  <meta property="og:type" content="website" />
+  <meta property="og:site_name" content="gatobolso" />
+  <meta property="og:title" content="gatobolso — Open-Source Android Apps" />
+  <meta property="og:description" content="Clean, open-source Android apps without bloat. Featuring CronicleDroid and IncusDroid for self-hosted infrastructure." />
+  <meta property="og:url" content="https://gatobolso.github.io/" />
+  <meta property="og:image" content="https://gatobolso.github.io/assets/logo.png" />
+  <meta property="og:image:alt" content="gatobolso emblem" />
+  <meta name="twitter:card" content="summary" />
+  <meta name="twitter:title" content="gatobolso — Open-Source Android Apps" />
+  <meta name="twitter:description" content="Clean, open-source Android apps without bloat. Featuring CronicleDroid and IncusDroid." />
+  <meta name="twitter:image" content="https://gatobolso.github.io/assets/logo.png" />
   <meta name="color-scheme" content="light dark" />
   <meta name="theme-color" content="#111418" />
   <script>
     (function () {
       try {
+        var lang = localStorage.getItem("gb_lang");
+        if (lang !== "en" && lang !== "es") {
+          lang = navigator.language && navigator.language.toLowerCase().indexOf("es") === 0 ? "es" : "en";
+        }
+        document.documentElement.lang = lang;
+
         var t = localStorage.getItem("gb_theme");
         var scheme = t === "light" || t === "dark" ? t : "light dark";
         var m = document.querySelector('meta[name="color-scheme"]');
@@ -151,9 +169,16 @@
   <!-- Lightbox Modal for Screenshots -->
   <dialog id="lightbox" class="modal modal-lightbox" closedby="any" aria-label="Screenshot preview" data-i18n-aria="ui.lightboxAria">
     <button id="lightbox-close" class="modal-close" type="button" autofocus aria-label="Close" data-i18n-aria="ui.close">✕</button>
-    <div class="lightbox-body">
-      <img id="lightbox-img" src="" alt="" />
-      <p id="lightbox-caption" class="lightbox-caption"></p>
+    <div class="lightbox-stage">
+      <button id="lightbox-prev" class="lightbox-nav" type="button" aria-label="Previous screenshot" data-i18n-aria="ui.prevShot">‹</button>
+      <div class="lightbox-body">
+        <img id="lightbox-img" src="" alt="" />
+        <p class="lightbox-meta">
+          <span id="lightbox-caption" class="lightbox-caption"></span>
+          <span id="lightbox-counter" class="lightbox-counter"></span>
+        </p>
+      </div>
+      <button id="lightbox-next" class="lightbox-nav" type="button" aria-label="Next screenshot" data-i18n-aria="ui.nextShot">›</button>
     </div>
   </dialog>
 
@@ -163,8 +188,13 @@
     <div id="app-modal-content"></div>
   </dialog>
 
-  <!-- Toast notification -->
-  <div id="toast" class="toast" hidden role="status" aria-live="polite"></div>
+  <!-- Toast notification region -->
+  <div id="toast-region" role="region" aria-label="Notifications" data-i18n-aria="ui.notificationsAria">
+    <div id="toast" class="toast" popover="manual" hidden role="status" aria-live="polite">
+      <span id="toast-text"></span>
+      <button id="toast-close" class="toast-close" type="button" popovertarget="toast" popovertargetaction="hide" aria-label="Close" data-i18n-aria="ui.close">✕</button>
+    </div>
+  </div>
 
   <script src="apps.js"></script>
 </body>
