@@ -189,10 +189,7 @@ section[id] {
 .brand-logo {
   width: 36px;
   height: 36px;
-  border-radius: 10px;
-  object-fit: cover;
-  background: #ffffff;
-  border: 1px solid var(--border);
+  object-fit: contain;
   flex-shrink: 0;
 }
 
