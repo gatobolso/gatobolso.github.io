@@ -76,9 +76,15 @@
 
   const I18N = {
     en: {
+      "nav.skip": "Skip to main content",
+      "nav.brandAria": "gatobolso home",
+      "nav.primaryAria": "Primary",
       "nav.featured": "Featured",
       "nav.apps": "Apps",
       "nav.privacy": "Privacy",
+      "nav.langAria": "Switch language to Spanish",
+      "nav.themeAriaLight": "Switch to light theme",
+      "nav.themeAriaDark": "Switch to dark theme",
       "hero.badge": "FOSS Android & Self-Hosted Tools",
       "hero.title": "Clean, open-source Android apps without bloat.",
       "hero.subtitle":
@@ -89,6 +95,7 @@
       "featured.heading": "Latest App",
       "catalog.eyebrow": "Catalog",
       "catalog.heading": "Applications",
+      "catalog.filterAria": "Filter applications",
       "principles.eyebrow": "Standards",
       "principles.heading": "Built with respect for your device",
       "principles.fossTitle": "100% Open Source",
@@ -101,10 +108,10 @@
       "principles.nativeBody":
         "Written in Kotlin with Jetpack Compose, Material 3, dynamic theming, and lightweight resource usage.",
       "footer.tagline": "Open-source Android software",
-      "footer.releases": "Releases",
+      "footer.repositories": "Repositories",
+      "footer.releases": "CronicleDroid Releases",
       "filter.all": "All",
       "filter.android": "Android",
-      "filter.selfhosted": "Self-Hosted",
       "ui.downloadApk": "Download APK",
       "ui.sourceCode": "Source Code",
       "ui.copyObtainium": "Obtainium URL",
@@ -116,12 +123,20 @@
         "New open-source Android and self-hosted utilities will appear here as they are released.",
       "ui.copiedObtainium": "Repository URL copied for Obtainium!",
       "ui.packageLabel": "Package",
-      "ui.licenseLabel": "License"
+      "ui.licenseLabel": "License",
+      "ui.close": "Close",
+      "ui.lightboxAria": "Screenshot preview"
     },
     es: {
+      "nav.skip": "Saltar al contenido principal",
+      "nav.brandAria": "Inicio de gatobolso",
+      "nav.primaryAria": "Principal",
       "nav.featured": "Destacada",
       "nav.apps": "Aplicaciones",
       "nav.privacy": "Privacidad",
+      "nav.langAria": "Cambiar idioma a inglés",
+      "nav.themeAriaLight": "Cambiar a tema claro",
+      "nav.themeAriaDark": "Cambiar a tema oscuro",
       "hero.badge": "Herramientas Android FOSS y Self-Hosted",
       "hero.title": "Apps Android limpias, libres y sin bloat.",
       "hero.subtitle":
@@ -132,6 +147,7 @@
       "featured.heading": "Última aplicación",
       "catalog.eyebrow": "Catálogo",
       "catalog.heading": "Aplicaciones",
+      "catalog.filterAria": "Filtrar aplicaciones",
       "principles.eyebrow": "Principios",
       "principles.heading": "Diseñadas respetando tu dispositivo",
       "principles.fossTitle": "100 % Código Abierto",
@@ -144,10 +160,10 @@
       "principles.nativeBody":
         "Escritas en Kotlin con Jetpack Compose, Material 3, tema claro/oscuro y consumo ligero de recursos.",
       "footer.tagline": "Software Android de código abierto",
-      "footer.releases": "Releases",
+      "footer.repositories": "Repositorios",
+      "footer.releases": "Releases de CronicleDroid",
       "filter.all": "Todas",
       "filter.android": "Android",
-      "filter.selfhosted": "Self-Hosted",
       "ui.downloadApk": "Descargar APK",
       "ui.sourceCode": "Código fuente",
       "ui.copyObtainium": "URL Obtainium",
@@ -159,36 +175,100 @@
         "Aquí irán apareciendo nuevas aplicaciones Android y utilidades libres para servidores propios.",
       "ui.copiedObtainium": "¡URL del repositorio copiada para Obtainium!",
       "ui.packageLabel": "Paquete",
-      "ui.licenseLabel": "Licencia"
+      "ui.licenseLabel": "Licencia",
+      "ui.close": "Cerrar",
+      "ui.lightboxAria": "Vista previa de captura"
     }
   };
 
-  let currentLang = localStorage.getItem("gb_lang") || (navigator.language && navigator.language.toLowerCase().startsWith("es") ? "es" : "en");
-  let currentTheme = localStorage.getItem("gb_theme") || (window.matchMedia && window.matchMedia("(prefers-color-scheme: light)").matches ? "light" : "dark");
+  function getStored(key) {
+    try {
+      return localStorage.getItem(key);
+    } catch (e) {
+      return null;
+    }
+  }
+
+  function setStored(key, value) {
+    try {
+      localStorage.setItem(key, value);
+    } catch (e) {}
+  }
+
+  function removeStored(key) {
+    try {
+      localStorage.removeItem(key);
+    } catch (e) {}
+  }
+
+  const lightQuery = window.matchMedia ? window.matchMedia("(prefers-color-scheme: light)") : null;
+
+  function getSystemTheme() {
+    return lightQuery && lightQuery.matches ? "light" : "dark";
+  }
+
+  function getStoredThemeOverride() {
+    const val = getStored("gb_theme");
+    return val === "light" || val === "dark" ? val : null;
+  }
+
+  function getRenderedTheme() {
+    return getStoredThemeOverride() || getSystemTheme();
+  }
+
+  let currentLang = getStored("gb_lang") || (navigator.language && navigator.language.toLowerCase().startsWith("es") ? "es" : "en");
+  if (currentLang !== "en" && currentLang !== "es") currentLang = "en";
   let currentFilter = "all";
 
   function t(key) {
     return (I18N[currentLang] && I18N[currentLang][key]) || I18N.en[key] || key;
   }
 
-  function applyTheme(theme) {
-    currentTheme = theme;
-    document.documentElement.setAttribute("data-theme", theme);
-    localStorage.setItem("gb_theme", theme);
-    const icon = document.getElementById("theme-icon");
-    if (icon) icon.textContent = theme === "dark" ? "☀️" : "🌙";
+  function applyThemeState() {
+    const override = getStoredThemeOverride();
+    const rendered = override || getSystemTheme();
+
+    if (override) {
+      document.documentElement.setAttribute("data-theme", override);
+    } else {
+      document.documentElement.removeAttribute("data-theme");
+    }
+
+    const metaScheme = document.querySelector('meta[name="color-scheme"]');
+    if (metaScheme) metaScheme.setAttribute("content", override || "light dark");
+
     const metaTheme = document.querySelector('meta[name="theme-color"]');
-    if (metaTheme) metaTheme.setAttribute("content", theme === "dark" ? "#111418" : "#f4f6fa");
+    if (metaTheme) metaTheme.setAttribute("content", rendered === "dark" ? "#111418" : "#f4f6fa");
+
+    const icon = document.getElementById("theme-icon");
+    if (icon) icon.textContent = rendered === "dark" ? "☀️" : "🌙";
+
+    const themeBtn = document.getElementById("theme-toggle");
+    if (themeBtn) {
+      themeBtn.setAttribute("aria-label", t(rendered === "dark" ? "nav.themeAriaLight" : "nav.themeAriaDark"));
+    }
   }
 
   function applyStaticI18n() {
     document.documentElement.lang = currentLang;
+
     document.querySelectorAll("[data-i18n]").forEach((el) => {
       const key = el.getAttribute("data-i18n");
       if (key) el.textContent = t(key);
     });
+
+    document.querySelectorAll("[data-i18n-aria]").forEach((el) => {
+      const key = el.getAttribute("data-i18n-aria");
+      if (key) el.setAttribute("aria-label", t(key));
+    });
+
     const langLabel = document.getElementById("lang-label");
     if (langLabel) langLabel.textContent = currentLang === "en" ? "ES" : "EN";
+
+    const langBtn = document.getElementById("lang-toggle");
+    if (langBtn) langBtn.setAttribute("aria-label", t("nav.langAria"));
+
+    applyThemeState();
   }
 
   function showToast(message) {
@@ -204,10 +284,78 @@
 
   function copyObtainiumUrl(url) {
     if (navigator.clipboard && navigator.clipboard.writeText) {
-      navigator.clipboard.writeText(url).then(() => showToast(t("ui.copiedObtainium")));
+      navigator.clipboard
+        .writeText(url)
+        .then(() => showToast(t("ui.copiedObtainium")))
+        .catch(() => window.prompt("Obtainium URL:", url));
     } else {
       window.prompt("Obtainium URL:", url);
     }
+  }
+
+  function escapeHtml(str) {
+    return String(str)
+      .replace(/&/g, "&amp;")
+      .replace(/</g, "&lt;")
+      .replace(/>/g, "&gt;")
+      .replace(/"/g, "&quot;")
+      .replace(/'/g, "&#39;");
+  }
+
+  function renderAppDetailsMarkup(app, options) {
+    const headingTag = options.headingTag || "h3";
+    const headingIdAttr = options.headingId ? ` id="${escapeHtml(options.headingId)}"` : "";
+    const iconSize = options.iconSize || 72;
+    const licenseBadge = options.showLicenseLabel
+      ? `${escapeHtml(t("ui.licenseLabel"))}: ${escapeHtml(app.license)}`
+      : escapeHtml(app.license);
+
+    const featuresHtml = app.features[currentLang]
+      .map((item) => `<li><span class="feature-check" aria-hidden="true">✓</span><span>${escapeHtml(item)}</span></li>`)
+      .join("");
+
+    const packageHtml = options.showPackageId
+      ? `<p class="app-package"><strong>${escapeHtml(t("ui.packageLabel"))}:</strong> <code>${escapeHtml(app.packageId)}</code></p>`
+      : "";
+
+    return `
+      <div class="app-header">
+        <img src="${escapeHtml(app.icon)}" alt="${escapeHtml(app.name)} icon" class="app-icon-lg" width="${iconSize}" height="${iconSize}" />
+        <div class="app-title-wrap">
+          <${headingTag}${headingIdAttr}>${escapeHtml(app.name)}</${headingTag}>
+          <div class="app-meta">
+            <span class="badge badge-blue">${escapeHtml(app.version)}</span>
+            <span class="badge badge-green">${licenseBadge}</span>
+            <span class="badge">${escapeHtml(app.minAndroid)}</span>
+          </div>
+        </div>
+      </div>
+
+      <p class="app-tagline">${escapeHtml(app.tagline[currentLang])}</p>
+      ${packageHtml}
+
+      <ul class="feature-list">${featuresHtml}</ul>
+
+      ${options.actionsBeforeRequirements ? renderActions(app) + renderRequirements(app) : renderRequirements(app) + renderActions(app)}
+    `;
+  }
+
+  function renderActions(app) {
+    return `
+      <div class="featured-actions">
+        <a class="btn btn-primary" href="${escapeHtml(app.releasesUrl)}" target="_blank" rel="noopener noreferrer">${escapeHtml(t("ui.downloadApk"))} ↗</a>
+        <a class="btn btn-secondary" href="${escapeHtml(app.repoUrl)}" target="_blank" rel="noopener noreferrer">${escapeHtml(t("ui.sourceCode"))}</a>
+        <button class="btn btn-secondary" type="button" data-obtainium="${escapeHtml(app.repoUrl)}">${escapeHtml(t("ui.copyObtainium"))}</button>
+      </div>
+    `;
+  }
+
+  function renderRequirements(app) {
+    return `
+      <div class="requirements-box">
+        <strong>${escapeHtml(t("ui.requirements"))}</strong> ${escapeHtml(app.requirements[currentLang])}
+      </div>
+    `;
   }
 
   function renderFeatured() {
@@ -216,15 +364,11 @@
     const app = APPS.find((a) => a.featured) || APPS[0];
     if (!app) return;
 
-    const featuresHtml = app.features[currentLang]
-      .map((item) => `<li><span class="feature-check" aria-hidden="true">✓</span><span>${escapeHtml(item)}</span></li>`)
-      .join("");
-
     const shotsHtml = app.screenshots
       .map(
         (shot, idx) => `
-        <button class="screenshot-thumb" type="button" data-shot-app="${app.id}" data-shot-index="${idx}" aria-label="${escapeHtml(shot.caption[currentLang])}">
-          <img src="${shot.src}" alt="${escapeHtml(shot.caption[currentLang])}" loading="lazy" />
+        <button class="screenshot-thumb" type="button" data-shot-app="${escapeHtml(app.id)}" data-shot-index="${idx}" aria-label="${escapeHtml(shot.caption[currentLang])}">
+          <img src="${escapeHtml(shot.src)}" alt="${escapeHtml(shot.caption[currentLang])}" width="1080" height="2400" loading="lazy" />
           <span class="screenshot-label">${escapeHtml(shot.label[currentLang])}</span>
         </button>`
       )
@@ -232,31 +376,13 @@
 
     container.innerHTML = `
       <div>
-        <div class="app-header">
-          <img src="${app.icon}" alt="${escapeHtml(app.name)} icon" class="app-icon-lg" width="72" height="72" />
-          <div class="app-title-wrap">
-            <h3>${escapeHtml(app.name)}</h3>
-            <div class="app-meta">
-              <span class="badge badge-blue">${escapeHtml(app.version)}</span>
-              <span class="badge badge-green">${escapeHtml(app.license)}</span>
-              <span class="badge">${escapeHtml(app.minAndroid)}</span>
-            </div>
-          </div>
-        </div>
-
-        <p class="app-tagline">${escapeHtml(app.tagline[currentLang])}</p>
-
-        <ul class="feature-list">${featuresHtml}</ul>
-
-        <div class="featured-actions">
-          <a class="btn btn-primary" href="${app.releasesUrl}" target="_blank" rel="noopener noreferrer">${escapeHtml(t("ui.downloadApk"))} ↗</a>
-          <a class="btn btn-secondary" href="${app.repoUrl}" target="_blank" rel="noopener noreferrer">${escapeHtml(t("ui.sourceCode"))}</a>
-          <button class="btn btn-secondary" type="button" data-obtainium="${app.repoUrl}">${escapeHtml(t("ui.copyObtainium"))}</button>
-        </div>
-
-        <div class="requirements-box">
-          <strong>${escapeHtml(t("ui.requirements"))}</strong> ${escapeHtml(app.requirements[currentLang])}
-        </div>
+        ${renderAppDetailsMarkup(app, {
+          headingTag: "h3",
+          iconSize: 72,
+          showPackageId: false,
+          showLicenseLabel: false,
+          actionsBeforeRequirements: true
+        })}
       </div>
 
       <div class="screenshots-panel">
@@ -276,7 +402,7 @@
     holder.innerHTML = filters
       .map(
         (f) =>
-          `<button class="filter-pill ${currentFilter === f.id ? "active" : ""}" type="button" data-filter="${f.id}">${escapeHtml(f.label)}</button>`
+          `<button class="filter-pill" type="button" data-filter="${escapeHtml(f.id)}" aria-pressed="${currentFilter === f.id}">${escapeHtml(f.label)}</button>`
       )
       .join("");
   }
@@ -292,7 +418,7 @@
         (app) => `
       <article class="app-card">
         <div class="app-card-top">
-          <img src="${app.icon}" alt="${escapeHtml(app.name)}" class="app-icon-md" width="54" height="54" />
+          <img src="${escapeHtml(app.icon)}" alt="${escapeHtml(app.name)}" class="app-icon-md" width="54" height="54" />
           <div>
             <h3>${escapeHtml(app.name)}</h3>
             <div class="app-card-tags">
@@ -303,9 +429,9 @@
         </div>
         <p>${escapeHtml(app.summary[currentLang])}</p>
         <div class="app-card-actions">
-          <a class="btn btn-primary btn-sm" href="${app.releasesUrl}" target="_blank" rel="noopener noreferrer">${escapeHtml(t("ui.downloadApk"))}</a>
-          <a class="btn btn-secondary btn-sm" href="${app.repoUrl}" target="_blank" rel="noopener noreferrer">${escapeHtml(t("ui.sourceCode"))}</a>
-          <button class="btn btn-secondary btn-sm" type="button" data-open-app="${app.id}">${escapeHtml(t("ui.details"))}</button>
+          <a class="btn btn-primary btn-sm" href="${escapeHtml(app.releasesUrl)}" target="_blank" rel="noopener noreferrer">${escapeHtml(t("ui.downloadApk"))}</a>
+          <a class="btn btn-secondary btn-sm" href="${escapeHtml(app.repoUrl)}" target="_blank" rel="noopener noreferrer">${escapeHtml(t("ui.sourceCode"))}</a>
+          <button class="btn btn-secondary btn-sm" type="button" data-open-app="${escapeHtml(app.id)}">${escapeHtml(t("ui.details"))}</button>
         </div>
       </article>`
       )
@@ -333,65 +459,53 @@
     const app = APPS.find((a) => a.id === appId);
     const shot = app && app.screenshots && app.screenshots[shotIndex];
     if (!shot) return;
-    const modal = document.getElementById("lightbox");
+    const dialog = document.getElementById("lightbox");
     const img = document.getElementById("lightbox-img");
     const cap = document.getElementById("lightbox-caption");
     img.src = shot.src;
     img.alt = shot.caption[currentLang];
     cap.textContent = shot.caption[currentLang];
-    modal.hidden = false;
+    if (!dialog.open) dialog.showModal();
   }
 
   function openAppModal(appId) {
     const app = APPS.find((a) => a.id === appId);
     if (!app) return;
-    const modal = document.getElementById("app-modal");
+    const dialog = document.getElementById("app-modal");
     const content = document.getElementById("app-modal-content");
-    const featuresHtml = app.features[currentLang]
-      .map((item) => `<li><span class="feature-check" aria-hidden="true">✓</span><span>${escapeHtml(item)}</span></li>`)
-      .join("");
 
-    content.innerHTML = `
-      <div class="app-header">
-        <img src="${app.icon}" alt="${escapeHtml(app.name)}" class="app-icon-lg" width="64" height="64" />
-        <div class="app-title-wrap">
-          <h3 id="app-modal-title">${escapeHtml(app.name)}</h3>
-          <div class="app-meta">
-            <span class="badge badge-blue">${escapeHtml(app.version)}</span>
-            <span class="badge badge-green">${escapeHtml(t("ui.licenseLabel"))}: ${escapeHtml(app.license)}</span>
-            <span class="badge">${escapeHtml(app.minAndroid)}</span>
-          </div>
-        </div>
-      </div>
-      <p class="app-tagline">${escapeHtml(app.tagline[currentLang])}</p>
-      <p style="font-size:0.86rem;color:var(--text-muted);margin-top:-8px;">
-        <strong>${escapeHtml(t("ui.packageLabel"))}:</strong> <code>${escapeHtml(app.packageId)}</code>
-      </p>
-      <ul class="feature-list">${featuresHtml}</ul>
-      <div class="requirements-box" style="margin-bottom:18px;">
-        <strong>${escapeHtml(t("ui.requirements"))}</strong> ${escapeHtml(app.requirements[currentLang])}
-      </div>
-      <div class="featured-actions" style="margin-bottom:0;">
-        <a class="btn btn-primary" href="${app.releasesUrl}" target="_blank" rel="noopener noreferrer">${escapeHtml(t("ui.downloadApk"))} ↗</a>
-        <a class="btn btn-secondary" href="${app.repoUrl}" target="_blank" rel="noopener noreferrer">${escapeHtml(t("ui.sourceCode"))}</a>
-        <button class="btn btn-secondary" type="button" data-obtainium="${app.repoUrl}">${escapeHtml(t("ui.copyObtainium"))}</button>
-      </div>
-    `;
-    modal.hidden = false;
+    content.innerHTML = renderAppDetailsMarkup(app, {
+      headingTag: "h2",
+      headingId: "app-modal-title",
+      iconSize: 64,
+      showPackageId: true,
+      showLicenseLabel: true,
+      actionsBeforeRequirements: false
+    });
+
+    if (!dialog.open) dialog.showModal();
   }
 
-  function closeModals() {
-    document.getElementById("lightbox").hidden = true;
-    document.getElementById("app-modal").hidden = true;
-  }
+  function setupLightDismissFallback() {
+    if ("closedBy" in HTMLDialogElement.prototype) return;
 
-  function escapeHtml(str) {
-    return String(str)
-      .replace(/&/g, "&amp;")
-      .replace(/</g, "&lt;")
-      .replace(/>/g, "&gt;")
-      .replace(/"/g, "&quot;")
-      .replace(/'/g, "&#39;");
+    const isOutside = (e, dialog) => {
+      const r = dialog.getBoundingClientRect();
+      return e.clientX < r.left || e.clientX > r.right || e.clientY < r.top || e.clientY > r.bottom;
+    };
+
+    document.querySelectorAll('dialog[closedby="any"]').forEach((dialog) => {
+      let pressedOutside = false;
+      dialog.addEventListener("pointerdown", (e) => {
+        pressedOutside = e.target === dialog && isOutside(e, dialog);
+      });
+      dialog.addEventListener("pointerup", (e) => {
+        if (pressedOutside && e.target === dialog && isOutside(e, dialog)) {
+          dialog.close();
+        }
+        pressedOutside = false;
+      });
+    });
   }
 
   function renderAll() {
@@ -428,25 +542,45 @@
       return;
     }
 
-    if (e.target.id === "lightbox" || e.target.id === "lightbox-close" || e.target.id === "app-modal" || e.target.id === "app-modal-close") {
-      closeModals();
+    const closeBtn = e.target.closest(".modal-close");
+    if (closeBtn) {
+      const dialog = closeBtn.closest("dialog");
+      if (dialog && dialog.open) dialog.close();
     }
-  });
-
-  document.addEventListener("keydown", (e) => {
-    if (e.key === "Escape") closeModals();
   });
 
   document.getElementById("lang-toggle").addEventListener("click", () => {
     currentLang = currentLang === "en" ? "es" : "en";
-    localStorage.setItem("gb_lang", currentLang);
+    setStored("gb_lang", currentLang);
     renderAll();
   });
 
   document.getElementById("theme-toggle").addEventListener("click", () => {
-    applyTheme(currentTheme === "dark" ? "light" : "dark");
+    const target = getRenderedTheme() === "dark" ? "light" : "dark";
+    if (target === getSystemTheme()) {
+      removeStored("gb_theme");
+    } else {
+      setStored("gb_theme", target);
+    }
+    applyThemeState();
   });
 
-  applyTheme(currentTheme);
+  if (lightQuery && lightQuery.addEventListener) {
+    lightQuery.addEventListener("change", () => {
+      if (!getStoredThemeOverride()) {
+        applyThemeState();
+      }
+    });
+  }
+
+  window.addEventListener("storage", (e) => {
+    if (e.key === "gb_theme") applyThemeState();
+    if (e.key === "gb_lang" && (e.newValue === "en" || e.newValue === "es")) {
+      currentLang = e.newValue;
+      renderAll();
+    }
+  });
+
+  setupLightDismissFallback();
   renderAll();
 })();
