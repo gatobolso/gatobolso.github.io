@@ -1,12 +1,10 @@
 (function () {
   /**
-   * Add new applications here! Each entry renders automatically in the catalog
-   * (and the first item with `featured: true` appears in the Featured showcase).
+   * Add new applications here! Each entry renders automatically in the catalog.
    */
   const APPS = [
     {
       id: "cronicledroid",
-      featured: true,
       name: "CronicleDroid",
       packageId: "com.gatobolso.cronicledroid",
       category: "android",
@@ -74,7 +72,6 @@
     },
     {
       id: "incusdroid",
-      featured: false,
       name: "IncusDroid",
       packageId: "com.gatobolso.incus_admin",
       category: "android",
@@ -125,7 +122,6 @@
       "nav.skip": "Skip to main content",
       "nav.brandAria": "gatobolso home",
       "nav.primaryAria": "Primary",
-      "nav.featured": "Featured",
       "nav.apps": "Apps",
       "nav.privacy": "Privacy",
       "nav.langAria": "Switch language to Spanish",
@@ -136,10 +132,8 @@
       "hero.title": "Clean, open-source Android apps without bloat.",
       "hero.subtitle":
         "Native Jetpack Compose utilities built for self-hosters and privacy-conscious users. No ads, no trackers, no proprietary services.",
-      "hero.ctaPrimary": "Explore CronicleDroid",
-      "hero.ctaSecondary": "View All Apps",
-      "featured.eyebrow": "Featured Release",
-      "featured.heading": "Latest App",
+      "hero.ctaPrimary": "Explore Apps",
+      "hero.ctaSecondary": "View on GitHub ↗",
       "catalog.eyebrow": "Catalog",
       "catalog.heading": "Applications",
       "catalog.filterAria": "Filter applications",
@@ -156,7 +150,6 @@
         "Written in Kotlin with Jetpack Compose, Material 3, dynamic theming, and lightweight resource usage.",
       "footer.tagline": "Open-source Android software",
       "footer.repositories": "Repositories",
-      "footer.releases": "CronicleDroid Releases",
       "filter.all": "All",
       "filter.android": "Android",
       "ui.downloadApk": "Download APK",
@@ -182,7 +175,6 @@
       "nav.skip": "Saltar al contenido principal",
       "nav.brandAria": "Inicio de gatobolso",
       "nav.primaryAria": "Principal",
-      "nav.featured": "Destacada",
       "nav.apps": "Aplicaciones",
       "nav.privacy": "Privacidad",
       "nav.langAria": "Cambiar idioma a inglés",
@@ -193,10 +185,8 @@
       "hero.title": "Apps Android limpias, libres y sin bloat.",
       "hero.subtitle":
         "Utilidades nativas en Jetpack Compose pensadas para servidores propios y usuarios que valoran su privacidad. Sin anuncios, sin rastreadores y sin servicios propietarios.",
-      "hero.ctaPrimary": "Ver CronicleDroid",
-      "hero.ctaSecondary": "Todas las apps",
-      "featured.eyebrow": "Lanzamiento destacado",
-      "featured.heading": "Última aplicación",
+      "hero.ctaPrimary": "Explorar aplicaciones",
+      "hero.ctaSecondary": "Ver en GitHub ↗",
       "catalog.eyebrow": "Catálogo",
       "catalog.heading": "Aplicaciones",
       "catalog.filterAria": "Filtrar aplicaciones",
@@ -213,7 +203,6 @@
         "Escritas en Kotlin con Jetpack Compose, Material 3, tema claro/oscuro y consumo ligero de recursos.",
       "footer.tagline": "Software Android de código abierto",
       "footer.repositories": "Repositorios",
-      "footer.releases": "Releases de CronicleDroid",
       "filter.all": "Todas",
       "filter.android": "Android",
       "ui.downloadApk": "Descargar APK",
@@ -432,31 +421,42 @@
       .replace(/'/g, "&#39;");
   }
 
-  function renderAppDetailsMarkup(app, options) {
-    const headingTag = options.headingTag || "h3";
-    const headingIdAttr = options.headingId ? ` id="${escapeHtml(options.headingId)}"` : "";
-    const iconSize = options.iconSize || 72;
+  function renderScreenshotsPanel(app) {
+    const shots = Array.isArray(app.screenshots) ? app.screenshots : [];
+    if (!shots.length) return "";
+
+    const shotsHtml = shots
+      .map(
+        (shot, idx) => `
+        <button class="screenshot-thumb" type="button" data-shot-app="${escapeHtml(app.id)}" data-shot-index="${idx}" aria-label="${escapeHtml(shot.caption[currentLang])}">
+          <img src="${escapeHtml(shot.src)}" alt="${escapeHtml(shot.caption[currentLang])}" width="1080" height="2400" loading="lazy" />
+          <span class="screenshot-label">${escapeHtml(shot.label[currentLang])}</span>
+        </button>`
+      )
+      .join("");
+
+    return `
+      <div class="screenshots-panel modal-screenshots">
+        <div class="screenshots-grid">${shotsHtml}</div>
+        <p class="screenshots-hint">${escapeHtml(t("ui.screenshotsHint"))}</p>
+      </div>
+    `;
+  }
+
+  function renderAppDetailsMarkup(app) {
     const licenseBadgeHtml = app.license
-      ? `<span class="badge badge-green">${
-          options.showLicenseLabel
-            ? `${escapeHtml(t("ui.licenseLabel"))}: ${escapeHtml(app.license)}`
-            : escapeHtml(app.license)
-        }</span>`
+      ? `<span class="badge badge-green">${escapeHtml(t("ui.licenseLabel"))}: ${escapeHtml(app.license)}</span>`
       : "";
 
     const featuresHtml = app.features[currentLang]
       .map((item) => `<li><span class="feature-check" aria-hidden="true">✓</span><span>${escapeHtml(item)}</span></li>`)
       .join("");
 
-    const packageHtml = options.showPackageId
-      ? `<p class="app-package"><strong>${escapeHtml(t("ui.packageLabel"))}:</strong> <code>${escapeHtml(app.packageId)}</code></p>`
-      : "";
-
     return `
       <div class="app-header">
-        <img src="${escapeHtml(app.icon)}" alt="${escapeHtml(app.name)} icon" class="app-icon-lg" width="${iconSize}" height="${iconSize}" />
+        <img src="${escapeHtml(app.icon)}" alt="${escapeHtml(app.name)} icon" class="app-icon-lg" width="64" height="64" />
         <div class="app-title-wrap">
-          <${headingTag}${headingIdAttr}>${escapeHtml(app.name)}</${headingTag}>
+          <h2 id="app-modal-title">${escapeHtml(app.name)}</h2>
           <div class="app-meta">
             <span class="badge badge-blue">${escapeHtml(app.version)}</span>
             ${licenseBadgeHtml}
@@ -466,11 +466,13 @@
       </div>
 
       <p class="app-tagline">${escapeHtml(app.tagline[currentLang])}</p>
-      ${packageHtml}
+      <p class="app-package"><strong>${escapeHtml(t("ui.packageLabel"))}:</strong> <code>${escapeHtml(app.packageId)}</code></p>
 
       <ul class="feature-list">${featuresHtml}</ul>
 
-      ${options.actionsBeforeRequirements ? renderActions(app) + renderRequirements(app) : renderRequirements(app) + renderActions(app)}
+      ${renderScreenshotsPanel(app)}
+      ${renderRequirements(app)}
+      ${renderActions(app)}
     `;
   }
 
@@ -497,48 +499,6 @@
       <div class="requirements-box">
         <strong>${escapeHtml(t("ui.requirements"))}</strong> ${escapeHtml(app.requirements[currentLang])}
       </div>
-    `;
-  }
-
-  function renderFeatured() {
-    const container = document.getElementById("featured-card");
-    if (!container) return;
-    const app = APPS.find((a) => a.featured) || APPS[0];
-    if (!app) return;
-
-    const shots = Array.isArray(app.screenshots) ? app.screenshots : [];
-    const hasShots = shots.length > 0;
-    container.classList.toggle("featured-card-single", !hasShots);
-
-    const shotsHtml = shots
-      .map(
-        (shot, idx) => `
-        <button class="screenshot-thumb" type="button" data-shot-app="${escapeHtml(app.id)}" data-shot-index="${idx}" aria-label="${escapeHtml(shot.caption[currentLang])}">
-          <img src="${escapeHtml(shot.src)}" alt="${escapeHtml(shot.caption[currentLang])}" width="1080" height="2400" loading="lazy" />
-          <span class="screenshot-label">${escapeHtml(shot.label[currentLang])}</span>
-        </button>`
-      )
-      .join("");
-
-    const shotsPanelHtml = hasShots
-      ? `
-      <div class="screenshots-panel">
-        <div class="screenshots-grid">${shotsHtml}</div>
-        <p class="screenshots-hint">${escapeHtml(t("ui.screenshotsHint"))}</p>
-      </div>`
-      : "";
-
-    container.innerHTML = `
-      <div>
-        ${renderAppDetailsMarkup(app, {
-          headingTag: "h3",
-          iconSize: 72,
-          showPackageId: false,
-          showLicenseLabel: false,
-          actionsBeforeRequirements: true
-        })}
-      </div>
-      ${shotsPanelHtml}
     `;
   }
 
@@ -658,14 +618,7 @@
     const dialog = document.getElementById("app-modal");
     const content = document.getElementById("app-modal-content");
 
-    content.innerHTML = renderAppDetailsMarkup(app, {
-      headingTag: "h2",
-      headingId: "app-modal-title",
-      iconSize: 64,
-      showPackageId: true,
-      showLicenseLabel: true,
-      actionsBeforeRequirements: false
-    });
+    content.innerHTML = renderAppDetailsMarkup(app);
 
     if (!dialog.open) dialog.showModal();
   }
@@ -694,7 +647,6 @@
 
   function renderAll() {
     applyStaticI18n();
-    renderFeatured();
     renderFilters();
     renderCatalog();
   }

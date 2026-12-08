@@ -411,23 +411,7 @@ section[id] {
   letter-spacing: -0.02em;
 }
 
-/* Featured Card */
-.featured-card {
-  background: var(--surface);
-  border: 1px solid var(--border);
-  border-radius: var(--radius);
-  box-shadow: var(--shadow);
-  padding: 28px;
-  display: grid;
-  grid-template-columns: 1.05fr 1fr;
-  gap: 32px;
-  align-items: start;
-}
-
-.featured-card-single {
-  grid-template-columns: 1fr;
-}
-
+/* App Details & Badges */
 .app-header {
   display: flex;
   align-items: center;
@@ -550,6 +534,10 @@ section[id] {
   display: flex;
   flex-direction: column;
   gap: 12px;
+}
+
+.modal-screenshots {
+  margin-bottom: 18px;
 }
 
 .screenshots-grid {
@@ -978,10 +966,6 @@ dialog.modal-card .modal-close {
 
 /* Responsive */
 @media (max-width: 900px) {
-  .featured-card {
-    grid-template-columns: 1fr;
-  }
-
   .principles-grid {
     grid-template-columns: 1fr;
   }
@@ -1015,10 +999,6 @@ dialog.modal-card .modal-close {
 
   .hero {
     padding: 52px 0 42px;
-  }
-
-  .featured-card {
-    padding: 20px;
   }
 
   .screenshots-grid {
