@@ -111,6 +111,48 @@
         es: "Servidor o clúster Incus propio accesible por HTTPS con certificado cliente mTLS o Trust Token."
       },
       screenshots: []
+    },
+    {
+      id: "ngmdroid",
+      name: "NGMDroid",
+      packageId: "com.gatobolso.ngmdroid",
+      category: "android",
+      version: "v1.0",
+      minAndroid: "Android 7.0+ (API 24)",
+      license: null,
+      icon: "assets/ngmdroid/icon.svg",
+      repoUrl: "https://github.com/gatobolso/NGMDroid",
+      releasesUrl: null,
+      issuesUrl: "https://github.com/gatobolso/NGMDroid/issues",
+      tagline: {
+        en: "Native Jetpack Compose & Material 3 Android client for self-hosted Nginx Proxy Manager instances.",
+        es: "Cliente Android nativo en Jetpack Compose y Material 3 para administrar servidores propios de Nginx Proxy Manager."
+      },
+      summary: {
+        en: "Manage Proxy Hosts, Redirections, Streams, SSL certificates, Access Lists, 2FA, and live Nginx/Let's Encrypt logs from Android.",
+        es: "Gestiona Proxy Hosts, redirecciones, Streams, certificados SSL, listas de acceso, 2FA y logs en vivo de Nginx/Let's Encrypt desde Android."
+      },
+      features: {
+        en: [
+          "Multi-server profiles, reverse-proxy base path support, optional LAN TLS trust, and TOTP 2FA",
+          "Full management of Proxy Hosts (custom locations & Nginx config), Redirections, TCP/UDP Streams, and 404 Hosts",
+          "SSL certificates: Let's Encrypt (HTTP & DNS Challenge), reachability test, custom PEM upload, renewal & ZIP download",
+          "Access Lists (auth users & IP rules), Dashboard health alerts, and Users/RBAC administration",
+          "Live Log Viewer (System, Let's Encrypt & Host logs), Audit Logs, and 6 UI languages with Light/Dark/System themes"
+        ],
+        es: [
+          "Perfiles multi-servidor, soporte de base path, confianza TLS local opcional y autenticación 2FA (TOTP)",
+          "Gestión completa de Proxy Hosts (locations y config Nginx), redirecciones, Streams TCP/UDP y hosts 404",
+          "Certificados SSL: Let's Encrypt (HTTP y DNS Challenge), test de conectividad, PEM propio, renovación y descarga ZIP",
+          "Access Lists (usuarios y reglas IP), alertas en el Dashboard y administración de usuarios con permisos",
+          "Visor de logs en vivo (Sistema, Let's Encrypt y Hosts), auditoría y 6 idiomas con tema claro/oscuro/sistema"
+        ]
+      },
+      requirements: {
+        en: "Self-hosted Nginx Proxy Manager server (HTTP/HTTPS) and a valid user account.",
+        es: "Servidor Nginx Proxy Manager propio (HTTP/HTTPS) y una cuenta de usuario válida."
+      },
+      screenshots: []
     }
   ];
 
@@ -118,7 +160,7 @@
     en: {
       "meta.title": "gatobolso — Open-Source Android Apps",
       "meta.description":
-        "Open-source Android and self-hosted tools by gatobolso, including CronicleDroid and IncusDroid built with Jetpack Compose.",
+        "Open-source Android and self-hosted tools by gatobolso, including CronicleDroid, IncusDroid, and NGMDroid built with Jetpack Compose.",
       "nav.skip": "Skip to main content",
       "nav.brandAria": "gatobolso home",
       "nav.primaryAria": "Primary",
@@ -172,6 +214,9 @@
       "ui.notificationsAria": "Notifications"
     },
     es: {
+      "meta.title": "gatobolso — Apps Android de código abierto",
+      "meta.description":
+        "Herramientas Android libres y self-hosted de gatobolso, incluyendo CronicleDroid, IncusDroid y NGMDroid en Jetpack Compose.",
       "nav.skip": "Saltar al contenido principal",
       "nav.brandAria": "Inicio de gatobolso",
       "nav.primaryAria": "Principal",
