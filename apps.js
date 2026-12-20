@@ -14,6 +14,7 @@
       icon: "assets/cronicledroid/icon.png",
       repoUrl: "https://github.com/gatobolso/CronicleDroid",
       releasesUrl: "https://github.com/gatobolso/CronicleDroid/releases",
+      apkUrl: "https://github.com/gatobolso/CronicleDroid/releases/download/v1.0/app-release.apk",
       issuesUrl: "https://github.com/gatobolso/CronicleDroid/issues",
       tagline: {
         en: "Native Jetpack Compose & Material 3 Android client for self-hosted Cronicle and Cronicle-Edge schedulers.",
@@ -80,7 +81,8 @@
       license: null,
       icon: "assets/incusdroid/icon.svg",
       repoUrl: "https://github.com/gatobolso/IncusDroid",
-      releasesUrl: null,
+      releasesUrl: "https://github.com/gatobolso/IncusDroid/releases",
+      apkUrl: "https://github.com/gatobolso/IncusDroid/releases/download/v1.0/app-release.apk",
       issuesUrl: "https://github.com/gatobolso/IncusDroid/issues",
       tagline: {
         en: "Native Jetpack Compose & Material 3 Android client to administer Incus servers and clusters with mTLS and TOFU.",
@@ -122,7 +124,8 @@
       license: null,
       icon: "assets/ngmdroid/icon.svg",
       repoUrl: "https://github.com/gatobolso/NGMDroid",
-      releasesUrl: null,
+      releasesUrl: "https://github.com/gatobolso/NGMDroid/releases",
+      apkUrl: null,
       issuesUrl: "https://github.com/gatobolso/NGMDroid/issues",
       tagline: {
         en: "Native Jetpack Compose & Material 3 Android client for self-hosted Nginx Proxy Manager instances.",
@@ -195,6 +198,7 @@
       "filter.all": "All",
       "filter.android": "Android",
       "ui.downloadApk": "Download APK",
+      "ui.releases": "Releases",
       "ui.sourceCode": "Source Code",
       "ui.copyObtainium": "Obtainium URL",
       "ui.copiedShort": "URL copied!",
@@ -251,6 +255,7 @@
       "filter.all": "Todas",
       "filter.android": "Android",
       "ui.downloadApk": "Descargar APK",
+      "ui.releases": "Releases",
       "ui.sourceCode": "Código fuente",
       "ui.copyObtainium": "URL Obtainium",
       "ui.copiedShort": "¡URL copiada!",
@@ -522,10 +527,15 @@
   }
 
   function renderActions(app) {
-    const downloadBtn = app.releasesUrl
-      ? `<a class="btn btn-primary" href="${escapeHtml(app.releasesUrl)}" target="_blank" rel="noopener noreferrer">${escapeHtml(t("ui.downloadApk"))} ↗</a>`
+    const downloadHref = app.apkUrl || app.releasesUrl;
+    const downloadBtn = downloadHref
+      ? `<a class="btn btn-primary" href="${escapeHtml(downloadHref)}" target="_blank" rel="noopener noreferrer">${escapeHtml(t("ui.downloadApk"))} ↗</a>`
       : "";
-    const sourceBtnClass = app.releasesUrl ? "btn btn-secondary" : "btn btn-primary";
+    const releasesBtn =
+      app.apkUrl && app.releasesUrl
+        ? `<a class="btn btn-secondary" href="${escapeHtml(app.releasesUrl)}" target="_blank" rel="noopener noreferrer">${escapeHtml(t("ui.releases"))}</a>`
+        : "";
+    const sourceBtnClass = downloadHref ? "btn btn-secondary" : "btn btn-primary";
     const obtainiumBtn = app.releasesUrl
       ? `<button class="btn btn-secondary" type="button" data-obtainium="${escapeHtml(app.repoUrl)}">${escapeHtml(t("ui.copyObtainium"))}</button>`
       : "";
@@ -533,6 +543,7 @@
     return `
       <div class="featured-actions">
         ${downloadBtn}
+        ${releasesBtn}
         <a class="${sourceBtnClass}" href="${escapeHtml(app.repoUrl)}" target="_blank" rel="noopener noreferrer">${escapeHtml(t("ui.sourceCode"))}</a>
         ${obtainiumBtn}
       </div>
@@ -573,10 +584,11 @@
         const licenseTag = app.license
           ? `<span class="badge badge-green">${escapeHtml(app.license)}</span>`
           : "";
-        const downloadBtn = app.releasesUrl
-          ? `<a class="btn btn-primary btn-sm" href="${escapeHtml(app.releasesUrl)}" target="_blank" rel="noopener noreferrer">${escapeHtml(t("ui.downloadApk"))}</a>`
+        const downloadHref = app.apkUrl || app.releasesUrl;
+        const downloadBtn = downloadHref
+          ? `<a class="btn btn-primary btn-sm" href="${escapeHtml(downloadHref)}" target="_blank" rel="noopener noreferrer">${escapeHtml(t("ui.downloadApk"))}</a>`
           : "";
-        const sourceBtnClass = app.releasesUrl ? "btn btn-secondary btn-sm" : "btn btn-primary btn-sm";
+        const sourceBtnClass = downloadHref ? "btn btn-secondary btn-sm" : "btn btn-primary btn-sm";
 
         return `
       <article class="app-card">
