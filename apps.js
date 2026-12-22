@@ -212,8 +212,8 @@
       license: "MIT",
       icon: "assets/piholedroid/icon.png",
       repoUrl: "https://github.com/gatobolso/PiholeDroid",
-      releasesUrl: null,
-      apkUrl: null,
+      releasesUrl: "https://github.com/gatobolso/PiholeDroid/releases",
+      apkUrl: "https://github.com/gatobolso/PiholeDroid/releases/latest/download/app-release.apk",
       issuesUrl: "https://github.com/gatobolso/PiholeDroid/issues",
       tagline: {
         en: "Native Jetpack Compose & Material 3 Android client to manage one or more self-hosted Pi-hole v6 servers.",
