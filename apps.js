@@ -162,7 +162,7 @@
       name: "UpdateContacts",
       packageId: "com.gatobolso.updatecontacts",
       category: "android",
-      version: "v1.1",
+      version: "v1.2",
       minAndroid: "Android 8.0+ (API 26)",
       license: "MIT",
       icon: "assets/updatecontacts/icon.png",
@@ -171,8 +171,8 @@
       apkUrl: "https://github.com/gatobolso/UpdateContacts/releases/latest/download/app-release.apk",
       issuesUrl: "https://github.com/gatobolso/UpdateContacts/issues",
       tagline: {
-        en: "Native Jetpack Compose & Material 3 Android app that updates your contacts' profile photos from WhatsApp (root) and Telegram (TDLib).",
-        es: "App Android nativa en Jetpack Compose y Material 3 que actualiza las fotos de perfil de tus contactos desde WhatsApp (root) y Telegram (TDLib)."
+        en: "Native Jetpack Compose & Material 3 Android app that updates your contacts' profile photos from WhatsApp (with or without root) and Telegram (TDLib).",
+        es: "App Android nativa en Jetpack Compose y Material 3 que actualiza las fotos de perfil de tus contactos desde WhatsApp (con o sin root) y Telegram (TDLib)."
       },
       summary: {
         en: "Fill in and refresh your address book photos with the pictures your contacts already use on WhatsApp and Telegram, with a before/after preview and duplicate detection.",
@@ -182,6 +182,7 @@
         en: [
           "Read-only root scan of the WhatsApp and WhatsApp Business photo cache, matched to your contacts by phone number and JID",
           "Optional assisted HD download (root + Accessibility Service) in small batches with random pauses, pause/resume, and stop",
+          "WhatsApp without root on Android 11+: captures the chat avatar through the Accessibility Service (lower resolution) and skips default silhouettes",
           "Telegram support without root through official TDLib: sign in with your own api_id/api_hash and 2FA",
           "Picks the highest-resolution source per contact, flags photos identical to the current one (perceptual dHash), and lets you switch source",
           "Safe contact updates: writes only to editable accounts and resizes images to stay within ContactsProvider limits"
@@ -189,14 +190,15 @@
         es: [
           "Escaneo con root, en solo lectura, de la caché de fotos de WhatsApp y WhatsApp Business, emparejada con tu agenda por número y JID",
           "Descarga HD asistida opcional (root + servicio de accesibilidad) en lotes pequeños con pausas aleatorias, pausa/reanudar y detener",
+          "WhatsApp sin root en Android 11+: captura el avatar del chat con el servicio de accesibilidad (menor resolución) y descarta las siluetas por defecto",
           "Telegram sin root mediante TDLib oficial: inicio de sesión con tu propio api_id/api_hash y 2FA",
           "Elige la fuente de mayor resolución por contacto, marca las fotos iguales a la actual (dHash perceptual) y permite alternar el origen",
           "Actualización segura: solo escribe en cuentas editables y redimensiona las imágenes para respetar los límites de ContactsProvider"
         ]
       },
       requirements: {
-        en: "Root (Magisk, KernelSU, KernelSU Next or APatch) for WhatsApp; your own Telegram api_id and api_hash from my.telegram.org for Telegram. For personal use: automating many WhatsApp profile visits breaks WhatsApp's Terms of Service and may get your account limited, so use small batches.",
-        es: "Root (Magisk, KernelSU, KernelSU Next o APatch) para WhatsApp; api_id y api_hash propios de my.telegram.org para Telegram. Para uso personal: automatizar muchas visitas a perfiles de WhatsApp infringe sus Términos de Servicio y puede limitar tu cuenta, así que usa lotes pequeños."
+        en: "WhatsApp: root (Magisk, KernelSU, KernelSU Next or APatch) for HD photos, or Android 11+ with the Accessibility Service enabled without root. Telegram: your own api_id and api_hash from my.telegram.org. For personal use: automating many WhatsApp profile visits breaks WhatsApp's Terms of Service and may get your account limited, so use small batches.",
+        es: "WhatsApp: root (Magisk, KernelSU, KernelSU Next o APatch) para fotos en HD, o Android 11+ con el servicio de accesibilidad activado si no hay root. Telegram: api_id y api_hash propios de my.telegram.org. Para uso personal: automatizar muchas visitas a perfiles de WhatsApp infringe sus Términos de Servicio y puede limitar tu cuenta, así que usa lotes pequeños."
       },
       screenshots: []
     }
