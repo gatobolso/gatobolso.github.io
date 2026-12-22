@@ -14,7 +14,7 @@
       icon: "assets/cronicledroid/icon.png",
       repoUrl: "https://github.com/gatobolso/CronicleDroid",
       releasesUrl: "https://github.com/gatobolso/CronicleDroid/releases",
-      apkUrl: "https://github.com/gatobolso/CronicleDroid/releases/download/v1.0/app-release.apk",
+      apkUrl: "https://github.com/gatobolso/CronicleDroid/releases/latest/download/app-release.apk",
       issuesUrl: "https://github.com/gatobolso/CronicleDroid/issues",
       tagline: {
         en: "Native Jetpack Compose & Material 3 Android client for self-hosted Cronicle and Cronicle-Edge schedulers.",
@@ -78,11 +78,11 @@
       category: "android",
       version: "v1.0",
       minAndroid: "Android 7.0+ (API 24)",
-      license: null,
+      license: "MIT",
       icon: "assets/incusdroid/icon.svg",
       repoUrl: "https://github.com/gatobolso/IncusDroid",
       releasesUrl: "https://github.com/gatobolso/IncusDroid/releases",
-      apkUrl: "https://github.com/gatobolso/IncusDroid/releases/download/v1.0/app-release.apk",
+      apkUrl: "https://github.com/gatobolso/IncusDroid/releases/latest/download/app-release.apk",
       issuesUrl: "https://github.com/gatobolso/IncusDroid/issues",
       tagline: {
         en: "Native Jetpack Compose & Material 3 Android client to administer Incus servers and clusters with mTLS and TOFU.",
@@ -121,11 +121,11 @@
       category: "android",
       version: "v1.0",
       minAndroid: "Android 7.0+ (API 24)",
-      license: null,
+      license: "MIT",
       icon: "assets/ngmdroid/icon.svg",
       repoUrl: "https://github.com/gatobolso/NGMDroid",
       releasesUrl: "https://github.com/gatobolso/NGMDroid/releases",
-      apkUrl: null,
+      apkUrl: "https://github.com/gatobolso/NGMDroid/releases/latest/download/app-release.apk",
       issuesUrl: "https://github.com/gatobolso/NGMDroid/issues",
       tagline: {
         en: "Native Jetpack Compose & Material 3 Android client for self-hosted Nginx Proxy Manager instances.",
@@ -156,6 +156,49 @@
         es: "Servidor Nginx Proxy Manager propio (HTTP/HTTPS) y una cuenta de usuario válida."
       },
       screenshots: []
+    },
+    {
+      id: "updatecontacts",
+      name: "UpdateContacts",
+      packageId: "com.gatobolso.updatecontacts",
+      category: "android",
+      version: "v1.1",
+      minAndroid: "Android 8.0+ (API 26)",
+      license: "MIT",
+      icon: "assets/updatecontacts/icon.png",
+      repoUrl: "https://github.com/gatobolso/UpdateContacts",
+      releasesUrl: "https://github.com/gatobolso/UpdateContacts/releases",
+      apkUrl: "https://github.com/gatobolso/UpdateContacts/releases/download/v1.1/UpdateContacts-v1.1.apk",
+      issuesUrl: "https://github.com/gatobolso/UpdateContacts/issues",
+      tagline: {
+        en: "Native Jetpack Compose & Material 3 Android app that updates your contacts' profile photos from WhatsApp (root) and Telegram (TDLib).",
+        es: "App Android nativa en Jetpack Compose y Material 3 que actualiza las fotos de perfil de tus contactos desde WhatsApp (root) y Telegram (TDLib)."
+      },
+      summary: {
+        en: "Fill in and refresh your address book photos with the pictures your contacts already use on WhatsApp and Telegram, with a before/after preview and duplicate detection.",
+        es: "Completa y renueva las fotos de tu agenda con las que tus contactos ya usan en WhatsApp y Telegram, con vista previa antes/después y detección de duplicados."
+      },
+      features: {
+        en: [
+          "Read-only root scan of the WhatsApp and WhatsApp Business photo cache, matched to your contacts by phone number and JID",
+          "Optional assisted HD download (root + Accessibility Service) in small batches with random pauses, pause/resume, and stop",
+          "Telegram support without root through official TDLib: sign in with your own api_id/api_hash and 2FA",
+          "Picks the highest-resolution source per contact, flags photos identical to the current one (perceptual dHash), and lets you switch source",
+          "Safe contact updates: writes only to editable accounts and resizes images to stay within ContactsProvider limits"
+        ],
+        es: [
+          "Escaneo con root, en solo lectura, de la caché de fotos de WhatsApp y WhatsApp Business, emparejada con tu agenda por número y JID",
+          "Descarga HD asistida opcional (root + servicio de accesibilidad) en lotes pequeños con pausas aleatorias, pausa/reanudar y detener",
+          "Telegram sin root mediante TDLib oficial: inicio de sesión con tu propio api_id/api_hash y 2FA",
+          "Elige la fuente de mayor resolución por contacto, marca las fotos iguales a la actual (dHash perceptual) y permite alternar el origen",
+          "Actualización segura: solo escribe en cuentas editables y redimensiona las imágenes para respetar los límites de ContactsProvider"
+        ]
+      },
+      requirements: {
+        en: "Root (Magisk, KernelSU, KernelSU Next or APatch) for WhatsApp; your own Telegram api_id and api_hash from my.telegram.org for Telegram. For personal use: automating many WhatsApp profile visits breaks WhatsApp's Terms of Service and may get your account limited, so use small batches.",
+        es: "Root (Magisk, KernelSU, KernelSU Next o APatch) para WhatsApp; api_id y api_hash propios de my.telegram.org para Telegram. Para uso personal: automatizar muchas visitas a perfiles de WhatsApp infringe sus Términos de Servicio y puede limitar tu cuenta, así que usa lotes pequeños."
+      },
+      screenshots: []
     }
   ];
 
@@ -163,7 +206,7 @@
     en: {
       "meta.title": "gatobolso — Open-Source Android Apps",
       "meta.description":
-        "Open-source Android and self-hosted tools by gatobolso, including CronicleDroid, IncusDroid, and NGMDroid built with Jetpack Compose.",
+        "Open-source Android and self-hosted tools by gatobolso, including CronicleDroid, IncusDroid, NGMDroid, and UpdateContacts built with Jetpack Compose.",
       "nav.skip": "Skip to main content",
       "nav.brandAria": "gatobolso home",
       "nav.primaryAria": "Primary",
@@ -220,7 +263,7 @@
     es: {
       "meta.title": "gatobolso — Apps Android de código abierto",
       "meta.description":
-        "Herramientas Android libres y self-hosted de gatobolso, incluyendo CronicleDroid, IncusDroid y NGMDroid en Jetpack Compose.",
+        "Herramientas Android libres y self-hosted de gatobolso, incluyendo CronicleDroid, IncusDroid, NGMDroid y UpdateContacts en Jetpack Compose.",
       "nav.skip": "Saltar al contenido principal",
       "nav.brandAria": "Inicio de gatobolso",
       "nav.primaryAria": "Principal",
