@@ -74,7 +74,7 @@
     {
       id: "incusdroid",
       name: "IncusDroid",
-      packageId: "com.gatobolso.incus_admin",
+      packageId: "com.gatobolso.incusdroid",
       category: "android",
       version: "v1.0",
       minAndroid: "Android 7.0+ (API 24)",
@@ -201,6 +201,49 @@
         es: "WhatsApp: root (Magisk, KernelSU, KernelSU Next o APatch) para fotos en HD, o Android 11+ con el servicio de accesibilidad activado si no hay root. Telegram: api_id y api_hash propios de my.telegram.org. Para uso personal: automatizar muchas visitas a perfiles de WhatsApp infringe sus Términos de Servicio y puede limitar tu cuenta, así que usa lotes pequeños."
       },
       screenshots: []
+    },
+    {
+      id: "piholedroid",
+      name: "PiholeDroid",
+      packageId: "com.gatobolso.piholedroid",
+      category: "android",
+      version: "v1.0",
+      minAndroid: "Android 7.0+ (API 24)",
+      license: "MIT",
+      icon: "assets/piholedroid/icon.png",
+      repoUrl: "https://github.com/gatobolso/PiholeDroid",
+      releasesUrl: null,
+      apkUrl: null,
+      issuesUrl: "https://github.com/gatobolso/PiholeDroid/issues",
+      tagline: {
+        en: "Native Jetpack Compose & Material 3 Android client to manage one or more self-hosted Pi-hole v6 servers.",
+        es: "Cliente Android nativo en Jetpack Compose y Material 3 para administrar uno o varios servidores propios de Pi-hole v6."
+      },
+      summary: {
+        en: "Check DNS activity, pause blocking, search the query log, and manage domains, lists, groups, and clients on your Pi-hole v6 servers from Android.",
+        es: "Consulta la actividad DNS, pausa el bloqueo, busca en el registro de consultas y gestiona dominios, listas, grupos y clientes de tus servidores Pi-hole v6 desde Android."
+      },
+      features: {
+        en: [
+          "Multiple Pi-hole instances with quick switching, TOTP 2FA, optional self-signed certificates, and credentials encrypted with Android Keystore",
+          "Dashboard with 24-hour activity chart, top domains and clients, upstream servers, and timed or indefinite blocking pause",
+          "Query log with filters by status, record type, and client, one-tap allow/deny, and live dnsmasq, FTL, and webserver logs",
+          "Full management of exact and regex domains, adlists and allowlists, groups, and clients",
+          "Local DNS records, network devices and DHCP leases, Gravity update, diagnostics, settings, and Teleporter backup/restore"
+        ],
+        es: [
+          "Varias instancias de Pi-hole con cambio rápido, 2FA (TOTP), certificados autofirmados opcionales y credenciales cifradas con Android Keystore",
+          "Panel con gráfico de actividad de 24 horas, dominios y clientes principales, servidores upstream y pausa del bloqueo temporal o indefinida",
+          "Registro de consultas con filtros por estado, tipo y cliente, permitir o bloquear en un toque y logs en vivo de dnsmasq, FTL y webserver",
+          "Gestión completa de dominios exactos y regex, listas de bloqueo y permitidas, grupos y clientes",
+          "Registros DNS locales, dispositivos de red y concesiones DHCP, actualización de Gravity, diagnóstico, ajustes y copias con Teleporter"
+        ]
+      },
+      requirements: {
+        en: "Self-hosted Pi-hole v6 server (HTTP/HTTPS); earlier versions are not supported. Unofficial app, not affiliated with the Pi-hole project.",
+        es: "Servidor Pi-hole v6 propio (HTTP/HTTPS); las versiones anteriores no son compatibles. App no oficial, sin relación con el proyecto Pi-hole."
+      },
+      screenshots: []
     }
   ];
 
@@ -208,7 +251,7 @@
     en: {
       "meta.title": "gatobolso — Open-Source Android Apps",
       "meta.description":
-        "Open-source Android and self-hosted tools by gatobolso, including CronicleDroid, IncusDroid, NGMDroid, and UpdateContacts built with Jetpack Compose.",
+        "Open-source Android and self-hosted tools by gatobolso, including CronicleDroid, IncusDroid, NGMDroid, PiholeDroid, and UpdateContacts built with Jetpack Compose.",
       "nav.skip": "Skip to main content",
       "nav.brandAria": "gatobolso home",
       "nav.primaryAria": "Primary",
@@ -265,7 +308,7 @@
     es: {
       "meta.title": "gatobolso — Apps Android de código abierto",
       "meta.description":
-        "Herramientas Android libres y self-hosted de gatobolso, incluyendo CronicleDroid, IncusDroid, NGMDroid y UpdateContacts en Jetpack Compose.",
+        "Herramientas Android libres y self-hosted de gatobolso, incluyendo CronicleDroid, IncusDroid, NGMDroid, PiholeDroid y UpdateContacts en Jetpack Compose.",
       "nav.skip": "Saltar al contenido principal",
       "nav.brandAria": "Inicio de gatobolso",
       "nav.primaryAria": "Principal",
