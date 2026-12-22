@@ -168,7 +168,7 @@
       icon: "assets/updatecontacts/icon.png",
       repoUrl: "https://github.com/gatobolso/UpdateContacts",
       releasesUrl: "https://github.com/gatobolso/UpdateContacts/releases",
-      apkUrl: "https://github.com/gatobolso/UpdateContacts/releases/download/v1.1/UpdateContacts-v1.1.apk",
+      apkUrl: "https://github.com/gatobolso/UpdateContacts/releases/latest/download/app-release.apk",
       issuesUrl: "https://github.com/gatobolso/UpdateContacts/issues",
       tagline: {
         en: "Native Jetpack Compose & Material 3 Android app that updates your contacts' profile photos from WhatsApp (root) and Telegram (TDLib).",
