@@ -1,0 +1,58 @@
+name: Update releases
+
+on:
+  schedule:
+    - cron: "17 */6 * * *"
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - apps.js
+      - scripts/update-releases.mjs
+      - .github/workflows/update-releases.yml
+
+permissions:
+  contents: write
+  pages: write
+
+concurrency:
+  group: update-releases
+
+jobs:
+  update:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    env:
+      GITHUB_TOKEN: ${{ github.token }}
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          ref: main
+
+      - name: Read releases and changelogs
+        id: update
+        run: node scripts/update-releases.mjs
+
+      - name: Publish changes
+        run: |
+          git add releases.js
+          if git diff --cached --quiet; then
+            echo "No changes"
+            exit 0
+          fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git commit -m "Update app releases and changelogs"
+          git pull --rebase origin main
+          git push origin HEAD:main
+          # Pushes made with the workflow token may not start a Pages build, so request one.
+          gh api --method POST "repos/$GITHUB_REPOSITORY/pages/builds"
+        env:
+          GH_TOKEN: ${{ github.token }}
+
+      # A failed run makes GitHub email the repository owner.
+      - name: Report problems
+        if: steps.update.outputs.problems != '0'
+        run: |
+          echo "Some releases need attention. See the errors in the 'Read releases and changelogs' step."
+          exit 1

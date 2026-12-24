@@ -1,6 +1,8 @@
 (function () {
   /**
    * Add new applications here! Each entry renders automatically in the catalog.
+   * `version` is only a fallback: releases.js, updated by a GitHub Actions workflow,
+   * provides the published version and changelog.
    */
   const APPS = [
     {
@@ -247,6 +249,15 @@
     }
   ];
 
+  const RELEASES = window.GB_RELEASES || {};
+  APPS.forEach((app) => {
+    const release = RELEASES[app.id];
+    if (!release) return;
+    app.release = release;
+    app.version = release.version;
+    if (!release.hasApk) app.apkUrl = null;
+  });
+
   const I18N = {
     en: {
       "meta.title": "gatobolso — Open-Source Android Apps",
@@ -292,6 +303,8 @@
       "ui.copiedShort": "URL copied!",
       "ui.details": "Details",
       "ui.requirements": "Requirements:",
+      "ui.changelog": "What's new",
+      "ui.fullChangelog": "Full changelog ↗",
       "ui.screenshotsHint": "Click any screenshot to enlarge",
       "ui.comingSoonTitle": "More apps coming soon",
       "ui.comingSoonDesc":
@@ -349,6 +362,8 @@
       "ui.copiedShort": "¡URL copiada!",
       "ui.details": "Detalles",
       "ui.requirements": "Requisitos:",
+      "ui.changelog": "Novedades",
+      "ui.fullChangelog": "Historial completo ↗",
       "ui.screenshotsHint": "Pulsa cualquier captura para ampliarla",
       "ui.comingSoonTitle": "Más apps próximamente",
       "ui.comingSoonDesc":
@@ -611,6 +626,7 @@
       ${renderScreenshotsPanel(app)}
       ${renderRequirements(app)}
       ${renderActions(app)}
+      ${renderChangelog(app)}
     `;
   }
 
@@ -635,6 +651,59 @@
         <a class="${sourceBtnClass}" href="${escapeHtml(app.repoUrl)}" target="_blank" rel="noopener noreferrer">${escapeHtml(t("ui.sourceCode"))}</a>
         ${obtainiumBtn}
       </div>
+    `;
+  }
+
+  // Inline Markdown used in the changelogs: code, bold, italics and https links.
+  function renderInline(text) {
+    return escapeHtml(text)
+      .split(/(`[^`]+`)/)
+      .map((part) =>
+        part.length > 2 && part.startsWith("`") && part.endsWith("`")
+          ? `<code>${part.slice(1, -1)}</code>`
+          : part
+              .replace(/\[([^\]]+)\]\((https:\/\/[^\s)]+)\)/g, '<a href="$2" target="_blank" rel="noopener noreferrer">$1</a>')
+              .replace(/\*\*([^*]+)\*\*/g, "<strong>$1</strong>")
+              .replace(/\*([^*]+)\*/g, "<em>$1</em>")
+      )
+      .join("");
+  }
+
+  function formatDate(isoDate) {
+    return new Intl.DateTimeFormat(currentLang, { dateStyle: "medium", timeZone: "UTC" }).format(new Date(isoDate));
+  }
+
+  function renderChangelog(app) {
+    const release = app.release;
+    if (!release || !release.changelog.length) return "";
+
+    const versionsHtml = release.changelog
+      .map((entry, idx) => {
+        const date = entry.date ? `<span class="changelog-date">${escapeHtml(formatDate(entry.date))}</span>` : "";
+        const intro = entry.intro ? `<p>${renderInline(entry.intro)}</p>` : "";
+        const sections = entry.sections
+          .map(
+            (section) => `
+            ${section.title ? `<h4>${escapeHtml(section.title)}</h4>` : ""}
+            <ul>${section.items.map((item) => `<li>${renderInline(item)}</li>`).join("")}</ul>`
+          )
+          .join("");
+        return `
+        <details class="changelog-version"${idx === 0 ? " open" : ""}>
+          <summary><strong>v${escapeHtml(entry.version)}</strong>${date}</summary>
+          <div class="changelog-body" lang="${escapeHtml(release.changelogLang)}">${intro}${sections}</div>
+        </details>`;
+      })
+      .join("");
+
+    return `
+      <section class="changelog">
+        <div class="changelog-head">
+          <h3>${escapeHtml(t("ui.changelog"))}</h3>
+          <a href="${escapeHtml(release.changelogUrl)}" target="_blank" rel="noopener noreferrer">${escapeHtml(t("ui.fullChangelog"))}</a>
+        </div>
+        ${versionsHtml}
+      </section>
     `;
   }
 
