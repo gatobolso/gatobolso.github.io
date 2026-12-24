@@ -13,7 +13,6 @@ on:
 
 permissions:
   contents: write
-  pages: write
 
 concurrency:
   group: update-releases
@@ -45,10 +44,6 @@ jobs:
           git commit -m "Update app releases and changelogs"
           git pull --rebase origin main
           git push origin HEAD:main
-          # Pushes made with the workflow token may not start a Pages build, so request one.
-          gh api --method POST "repos/$GITHUB_REPOSITORY/pages/builds"
-        env:
-          GH_TOKEN: ${{ github.token }}
 
       # A failed run makes GitHub email the repository owner.
       - name: Report problems
